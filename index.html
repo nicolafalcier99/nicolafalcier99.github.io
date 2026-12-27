@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nicola Falcier</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Nicola Falcier: video, photography, motion design and apps. Photos from Japan and Italy, videos, MacBreeze and SmoothCurve.">
+<meta property="og:title" content="Nicola Falcier">
+<meta property="og:description" content="Video, photos, motion design and apps.">
+<meta name="theme-color" content="#a9d1ff">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#photos">Skip to the photos</a>
+
+<header class="top">
+  <a href="mailto:nicolafalcier.work@gmail.com">Email</a>
+  <a href="https://www.instagram.com/nicolafalcier/">Instagram</a>
+  <a href="https://www.youtube.com/@tw3aktv">YouTube</a>
+  <a href="https://github.com/nicolafalcier99">GitHub</a>
+</header>
+
+<main>
+<section id="start" data-clip="Start">
+  <img class="pagoda" src="img/pagoda.webp" width="980" height="1223" alt="Red five-storey pagoda with a gold spire against a blue sky, photographed by Nicola" fetchpriority="high">
+  <div class="intro">
+    <h1>Nicola Falcier</h1>
+    <p>I film, photograph and design, and I build my own apps. What I do best is make hard things simple, and fast.</p>
+  </div>
+</section>
+
+<section id="photos" data-clip="Photos">
+  <h2>Photos</h2>
+  <p class="lead">Streets, food and travel. Open any photo to see it large.</p>
+  <div id="wall"></div>
+</section>
+
+<section id="video" data-clip="Video">
+  <h2>Video</h2>
+  <div class="films">
+    <a href="https://www.youtube.com/watch?v=LN48oKMmQcE"><img src="img/yt-starlink.webp" width="1280" height="720" alt="" loading="lazy"><b>Testing Starlink Gen 3</b><span>35,000 views</span></a>
+    <a href="https://www.youtube.com/watch?v=aOmI2HIUgo0"><img src="img/yt-gift.webp" width="1280" height="720" alt="" loading="lazy"><b>A 3D-printed gift for a car lover</b><span>First of 6 episodes</span></a>
+    <a href="https://www.youtube.com/watch?v=jL59cxx7BzE"><img src="img/yt-japan.webp" width="1280" height="720" alt="" loading="lazy"><b>My first trip to Japan</b><span>20 minutes on YouTube</span></a>
+  </div>
+
+  <div class="stream">
+    <h3>One live stream, up to 30 videos</h3>
+    <p>For Fufflix, a YouTube channel with 40K subscribers, I cut every stream of about two hours into videos and vertical reels, with captions and cover images.</p>
+    <div class="cuts" role="img" aria-label="One stream of two hours becomes 4 to 6 videos and up to 24 reels">
+      <div><i style="--n:1"></i><span>1 live stream, about two hours</span></div>
+      <div id="six"><span>4 to 6 videos</span></div>
+      <div id="reels"><span>Up to 24 reels</span></div>
+    </div>
+  </div>
+
+  <dl class="clients">
+    <div><dt>Tonin Gomme</dt><dd>Promotional reels, a product tutorial and newsletter videos for a tire retailer</dd></div>
+    <div><dt>Valcarne, Ottica Demenego, La Locanda il Cacciatore, Bistrot Costa</dt><dd>Promotional videos, from the first brief to final delivery</dd></div>
+    <div><dt>Five local businesses in Tokyo</dt><dd>About 190 edited photos and 5 short videos in 2026</dd></div>
+  </dl>
+</section>
+
+<section id="apps" data-clip="Apps">
+  <div class="band blue">
+  <h2>Apps</h2>
+  <article class="mb">
+    <div>
+      <h3>MacBreeze</h3>
+      <p>Fan control for MacBook. Fast fans for a video export, quiet ones on a call, and it switches by itself. I designed the app and its website, and built both with AI coding tools.</p>
+      <a class="go" href="https://macbreeze.app">See macbreeze.app</a>
+    </div>
+    <img src="img/macbreeze.webp" width="1500" height="1116" loading="lazy" alt="MacBreeze showing temperatures, fan speeds and an editable fan curve">
+  </article>
+  </div>
+
+  <div class="band dark">
+  <article class="sc">
+    <div>
+      <h3>SmoothCurve</h3>
+      <p>A free panel for the motion graphics app EffectCraft. Shape a curve, press Apply, and it lands on your keyframes.</p>
+      <p><strong>Try it here.</strong> Drag the two handles. The timeline at the bottom of this page will then move with your curve.</p>
+      <div class="presets" id="presets"></div>
+      <a class="go" href="https://github.com/nicolafalcier99/smoothcurve">Get SmoothCurve on GitHub</a>
+    </div>
+    <div class="graph">
+      <svg id="graph" viewBox="0 0 400 400" aria-label="Easing curve with two handles">
+        <path id="grid"/><path id="arms"/><path id="curve"/>
+        <circle id="h1" r="13" tabindex="0" role="slider" aria-label="First handle, use the arrow keys"/>
+        <circle id="h2" r="13" tabindex="0" role="slider" aria-label="Second handle, use the arrow keys"/>
+      </svg>
+      <div class="track"><i id="ball"></i></div>
+      <output id="nums"></output>
+    </div>
+  </article>
+
+  <p class="oss">15 of my contributions are part of <a href="https://github.com/storytold/filmcraft">FilmCraft</a>, a video editor, <a href="https://github.com/storytold/effectcraft">EffectCraft</a>, a motion graphics app, and the library they share. Most of them make the interface behave better.</p>
+  </div>
+</section>
+
+<section id="about" data-clip="About">
+  <div class="about">
+    <h2>About</h2>
+    <p class="big">I'm Italian, and I've worked freelance since 2018, in motion graphics, filming, editing and photography. Now I make apps and websites too.</p>
+    <dl>
+      <div><dt>I shoot on</dt><dd>Sony A7S III</dd></div>
+      <div><dt>I work in</dt><dd>DaVinci Resolve, After Effects, Premiere Pro, Photoshop, Affinity, Claude Code</dd></div>
+      <div><dt>I speak</dt><dd>Italian, English, and Japanese at N3 level, still studying</dd></div>
+      <div><dt>I studied</dt><dd>Multimedia Sciences and Technologies, University of Udine</dd></div>
+    </dl>
+  </div>
+  <div class="contact">
+    <h2>Work with me</h2>
+    <a class="mail" href="mailto:nicolafalcier.work@gmail.com">nicolafalcier.work<wbr>@gmail.com</a>
+  </div>
+</section>
+</main>
+
+<nav id="line" aria-label="Page timeline"><div id="clips"></div><i id="head"></i></nav>
+
+<dialog id="box" aria-label="Photo"><img id="big" alt=""><p id="cap"></p>
+  <button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button><button id="shut" aria-label="Close">×</button></dialog>
+
+<script src="photos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
