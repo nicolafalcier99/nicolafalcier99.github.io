@@ -8,8 +8,12 @@ const flat = PHOTOS.flat();
 let at = 0;
 $('wall').innerHTML = PHOTOS.map(row => `<div class="row">${row.map(p => {
   const r = p[1] / p[2];
-  return `<button style="--r:${r.toFixed(4)}" class="${r > 1 ? 'wide' : ''}" data-i="${flat.indexOf(p)}"><img src="img/${p[0]}.webp" width="${p[1]}" height="${p[2]}" alt="${p[3]}" loading="lazy"></button>`;
+  return `<button style="--r:${r.toFixed(4)}" class="${r > 1 ? 'wide' : ''}" data-i="${flat.indexOf(p)}"><img data-src="img/${p[0]}.webp" width="${p[1]}" height="${p[2]}" alt="${p[3]}" loading="lazy"></button>`;
 }).join('')}</div>`).join('');
+/* The opening photo loads first, then the wall */
+const fill = () => { for (const i of $('wall').querySelectorAll('img[data-src]')) { i.src = i.dataset.src; i.removeAttribute('data-src'); } };
+const first = document.querySelector('.pagoda');
+if (first.complete) fill(); else { first.onload = first.onerror = fill; setTimeout(fill, 6000); }
 const show = i => { at = (i + flat.length) % flat.length; const p = flat[at]; $('big').src = `img/${p[0]}.webp`; $('big').alt = p[3]; $('cap').textContent = p[3]; };
 $('wall').onclick = e => { const b = e.target.closest('button'); if (b) { show(+b.dataset.i); $('box').showModal(); } };
 $('prev').onclick = () => show(at - 1);
@@ -17,6 +21,12 @@ $('next').onclick = () => show(at + 1);
 $('shut').onclick = () => $('box').close();
 $('big').onclick = () => $('box').close();
 $('box').onkeydown = e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
+let from = null;
+$('box').addEventListener('touchstart', e => { from = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+$('box').addEventListener('touchend', e => {
+  if (!from) return; const x = e.changedTouches[0].clientX - from[0], y = e.changedTouches[0].clientY - from[1]; from = null;
+  if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y) * 1.5) show(at + (x < 0 ? 1 : -1));
+});
 
 /* One stream, many cuts */
 $('six').insertAdjacentHTML('afterbegin', '<i></i>'.repeat(6));
@@ -27,6 +37,7 @@ let c = [.7, 0, .2, 1];
 const sets = { Smooth: [.7, 0, .2, 1], Linear: [0, 0, 1, 1], 'Slow start': [.9, 0, .8, .6], Overshoot: [.5, -.35, .3, 1.35] };
 const bez = (t, a, b) => 3 * (1 - t) * (1 - t) * t * a + 3 * (1 - t) * t * t * b + t * t * t;
 const ease = x => { let lo = 0, hi = 1, t = x; for (let i = 0; i < 24; i++) { bez(t, c[0], c[2]) < x ? lo = t : hi = t; t = (lo + hi) / 2; } return bez(t, c[1], c[3]); };
+const grabs = document.querySelectorAll('.grab');
 const X = v => 40 + v * 320, Y = v => 300 - v * 200;
 $('grid').setAttribute('d', [0, .25, .5, .75, 1].map(v => `M${X(v)} ${Y(0)}V${Y(1)}M${X(0)} ${Y(v)}H${X(1)}`).join(''));
 $('presets').innerHTML = Object.keys(sets).map(k => `<button>${k}</button>`).join('');
@@ -34,17 +45,18 @@ const draw = () => {
   const [a, b, d, e] = c;
   $('curve').setAttribute('d', `M${X(0)} ${Y(0)}C${X(a)} ${Y(b)} ${X(d)} ${Y(e)} ${X(1)} ${Y(1)}`);
   $('arms').setAttribute('d', `M${X(0)} ${Y(0)}L${X(a)} ${Y(b)}M${X(1)} ${Y(1)}L${X(d)} ${Y(e)}`);
-  for (const [n, x, y] of [[1, a, b], [2, d, e]]) { const h = $('h' + n); h.setAttribute('cx', X(x)); h.setAttribute('cy', Y(y)); h.setAttribute('aria-valuenow', x.toFixed(2)); h.setAttribute('aria-valuetext', `${x.toFixed(2)}, ${y.toFixed(2)}`); }
+  for (const [n, x, y] of [[1, a, b], [2, d, e]]) { const h = $('h' + n); h.setAttribute('cx', X(x)); h.setAttribute('cy', Y(y)); grabs[n - 1].setAttribute('cx', X(x)); grabs[n - 1].setAttribute('cy', Y(y)); h.setAttribute('aria-valuenow', x.toFixed(2)); h.setAttribute('aria-valuetext', `${x.toFixed(2)}, ${y.toFixed(2)}`); }
   $('nums').textContent = `cubic-bezier(${c.map(v => +v.toFixed(2)).join(', ')})`;
   for (const b of $('presets').children) b.setAttribute('aria-pressed', sets[b.textContent].join() === c.join());
 };
 $('presets').onclick = e => { const s = sets[e.target.textContent]; if (s && e.target !== $('presets')) { c = [...s]; draw(); roll(); } };
 for (const n of [0, 1]) {
-  const h = $('h' + (n + 1));
+  const h = $('h' + (n + 1)), g = grabs[n]; // g is the bigger, invisible area to grab
   const set = (x, y) => { c[n * 2] = clamp(x, 0, 1); c[n * 2 + 1] = clamp(y, -.45, 1.45); draw(); };
-  h.onpointerdown = e => { h.setPointerCapture(e.pointerId); e.preventDefault(); h.focus(); };
-  h.onpointermove = e => { if (!h.hasPointerCapture(e.pointerId)) return; const r = $('graph').getBoundingClientRect(), k = 400 / r.width; set(((e.clientX - r.left) * k - 40) / 320, (300 - (e.clientY - r.top) * k) / 200); };
-  h.onpointerup = () => roll();
+  g.onpointerdown = e => { g.setPointerCapture(e.pointerId); e.preventDefault(); h.focus({ preventScroll: true, focusVisible: false }); };
+  g.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+  g.onpointermove = e => { if (!g.hasPointerCapture(e.pointerId)) return; const r = $('graph').getBoundingClientRect(), k = 400 / r.width; set(((e.clientX - r.left) * k - 40) / 320, (300 - (e.clientY - r.top) * k) / 200); };
+  g.onpointerup = () => roll();
   h.onkeydown = e => { const m = { ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, .05], ArrowDown: [0, -.05] }[e.key]; if (m) { e.preventDefault(); set(c[n * 2] + m[0], c[n * 2 + 1] + m[1]); roll(); } };
 }
 let ballRun = 0;

@@ -80,15 +80,16 @@
     <div>
       <h3>SmoothCurve</h3>
       <p>A free panel for the motion graphics app EffectCraft. Shape a curve, press Apply, and it lands on your keyframes.</p>
-      <p><strong>Try it here.</strong> Drag the two handles. The timeline at the bottom of this page will then move with your curve.</p>
+      <p><strong>Try it here.</strong> Drag the two handles. Then press a clip in the timeline below, and the page moves with your curve.</p>
       <div class="presets" id="presets"></div>
       <a class="go" href="https://github.com/nicolafalcier99/smoothcurve">Get SmoothCurve on GitHub</a>
     </div>
     <div class="graph">
       <svg id="graph" viewBox="0 0 400 400" aria-label="Easing curve with two handles">
         <path id="grid"/><path id="arms"/><path id="curve"/>
-        <circle id="h1" r="13" tabindex="0" role="slider" aria-label="First handle, use the arrow keys"/>
-        <circle id="h2" r="13" tabindex="0" role="slider" aria-label="Second handle, use the arrow keys"/>
+        <circle id="h1" r="13" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="1" aria-label="First handle, use the arrow keys"/>
+        <circle id="h2" r="13" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="1" aria-label="Second handle, use the arrow keys"/>
+        <circle class="grab" r="28"/><circle class="grab" r="28"/>
       </svg>
       <div class="track"><i id="ball"></i></div>
       <output id="nums"></output>
@@ -119,7 +120,7 @@
 
 <nav id="line" aria-label="Page timeline"><div id="clips"></div><i id="head"></i></nav>
 
-<dialog id="box" aria-label="Photo"><img id="big" alt=""><p id="cap"></p>
+<dialog id="box" aria-label="Photo"><img id="big" alt=""><p id="cap" aria-live="polite"></p>
   <button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button><button id="shut" aria-label="Close">×</button></dialog>
 
 <script src="photos.js"></script>

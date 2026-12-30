@@ -1,7 +1,7 @@
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{color-scheme:light;--sky:#a9d1ff;--ink:#101418;--blue:#0068cc;--night:#0d0f12;--grey:#59626b;--rule:#d5dadf;--yellow:#ffd94a;--pad:max(5vw,20px);--bar:60px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:0;-webkit-text-size-adjust:100%}
+html{scroll-padding:0 0 80px;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:var(--bar)}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,dl,dd{margin:0}
@@ -9,6 +9,8 @@ h2{font-size:clamp(40px,6vw,84px);line-height:1;font-weight:700;font-stretch:112
 h3{font-size:clamp(26px,2.8vw,40px);line-height:1.1;font-weight:700;font-stretch:108%;letter-spacing:-.02em}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#wall button:focus-visible,.dark .go:focus-visible,.presets button:focus-visible{outline-color:var(--yellow)}
+body:has(dialog[open]){overflow:hidden}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;padding:10px}
 section{padding:clamp(64px,9vw,136px) var(--pad)}
 
@@ -16,7 +18,7 @@ section{padding:clamp(64px,9vw,136px) var(--pad)}
 .top a{padding:10px 0;text-decoration:none}.top a:hover{text-decoration:underline}
 
 #start{position:relative;height:calc(100svh - var(--bar));min-height:520px;max-height:1100px;padding:0;overflow:hidden;background:linear-gradient(#8fc0ff,#d9efff 78%)}
-.pagoda{position:absolute;right:0;bottom:0;height:100%;width:min(62vw,88svh);object-fit:cover;object-position:60% 40%;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}
+.pagoda{position:absolute;right:0;bottom:0;height:100%;width:min(62vw,88svh);object-fit:cover;object-position:60% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}
 .intro{position:absolute;left:var(--pad);bottom:clamp(28px,6vh,72px);width:min(700px,58vw)}
 h1{font-size:clamp(56px,10.4vw,168px);line-height:.86;font-weight:800;font-stretch:118%;letter-spacing:-.045em}
 .intro p{margin-top:26px;max-width:29em;font-size:clamp(17px,1.5vw,21px);line-height:1.45;font-weight:500}
@@ -54,9 +56,9 @@ h1{font-size:clamp(56px,10.4vw,168px);line-height:.86;font-weight:800;font-stret
 .go:hover{background:var(--sky)}
 #apps article.sc{margin-top:0}
 .graph{background:#1d2126;padding:clamp(18px,3vw,40px);border-radius:12px;max-width:560px;width:100%;justify-self:end}
-#graph{display:block;width:100%;overflow:visible;touch-action:none}
+#graph{display:block;width:100%;overflow:visible;touch-action:pan-y}
 #grid{stroke:#3d444c;fill:none}#arms{stroke:var(--yellow);stroke-width:2}#curve{stroke:#fff;stroke-width:5;fill:none;stroke-linecap:round}
-#graph circle{fill:var(--yellow);cursor:grab}#graph circle:focus-visible{outline:0;stroke:#fff;stroke-width:4}
+#graph circle{fill:var(--yellow);cursor:grab}#graph circle.grab{fill:#0000}#graph circle:focus-visible{outline:0;stroke:#fff;stroke-width:4}
 .track{position:relative;height:28px;margin-top:26px;border-bottom:1px solid #3d444c}
 #ball{position:absolute;left:0;bottom:-1px;width:26px;height:26px;border-radius:50%;background:#fff}
 output{display:block;margin-top:14px;font-variant-numeric:tabular-nums}
@@ -77,8 +79,8 @@ output{display:block;margin-top:14px;font-variant-numeric:tabular-nums}
 #clips{display:flex;gap:2px;height:100%}
 #clips a{position:relative;flex:var(--w) 1 0;min-width:58px;overflow:hidden;border-radius:4px;background:var(--b);color:var(--c);text-decoration:none;font:600 14px/1 Archivo,sans-serif;padding:8px;cursor:inherit}
 #clips a:focus-visible{outline-offset:-3px}
-#head{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #000a;pointer-events:none}
-#head::before{content:"";position:absolute;top:0;left:-6px;border:7px solid #0000;border-top:9px solid #fff}
+#head{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;background:var(--yellow);box-shadow:0 0 0 1px #000c;pointer-events:none}
+#head::before{content:"";position:absolute;top:0;left:-6px;border:7px solid #0000;border-top:9px solid var(--yellow);filter:drop-shadow(0 0 1px #000)}
 
 dialog{border:0;padding:0;background:var(--night);color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden}
 dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center}
@@ -99,5 +101,9 @@ dialog button{position:absolute;width:52px;height:52px;border:0;border-radius:50
   .intro{width:auto;right:var(--pad);bottom:24px}h1{font-size:17.5vw}.intro p{margin-top:16px}
   .cuts #reels{gap:2px}.about dl{grid-template-columns:1fr}
   #clips a{font-size:13px;padding:8px 6px}
+}
+@media(max-height:500px){
+  #start{min-height:0}h1{font-size:clamp(40px,17vh,72px)}
+  .intro{bottom:20px}.intro p{margin-top:12px;max-width:26em;font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
