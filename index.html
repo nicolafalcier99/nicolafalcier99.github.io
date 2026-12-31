@@ -2,128 +2,349 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Nicola Falcier</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Nicola Falcier: video, photography, motion design and apps. Photos from Japan and Italy, videos, MacBreeze and SmoothCurve.">
-<meta property="og:title" content="Nicola Falcier">
-<meta property="og:description" content="Video, photos, motion design and apps.">
-<meta name="theme-color" content="#a9d1ff">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<title>Nicola Falcier | Video and photos</title>
+<meta name="description" content="Videos and photos for shops, restaurants and other local businesses. I work alone, so you talk to the person who does the work.">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#14110e">
+<link rel="canonical" href="https://nicolafalcier99.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nicola Falcier">
+<meta property="og:title" content="Nicola Falcier | Video and photos">
+<meta property="og:description" content="Videos and photos for shops, restaurants and other local businesses. I work alone, so you talk to the person who does the work.">
+<meta property="og:url" content="https://nicolafalcier99.github.io/">
+<meta property="og:image" content="https://nicolafalcier99.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three photos by Nicola Falcier: pasta with figs, a shopping arcade and a lantern boat in Tokyo">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "#site",
+      "name": "Nicola Falcier",
+      "url": "https://nicolafalcier99.github.io/",
+      "inLanguage": "en",
+      "publisher": { "@id": "#nicola" }
+    },
+    {
+      "@type": "Person",
+      "@id": "#nicola",
+      "name": "Nicola Falcier",
+      "description": "Freelance video and photography. Also designs and builds apps and websites.",
+      "knowsAbout": ["Filming", "Video editing", "Photography", "Motion graphics", "App design", "Web design"],
+      "knowsLanguage": ["it", "en", "ja"],
+      "sameAs": [
+        "https://www.instagram.com/nicolafalcier/",
+        "https://www.youtube.com/@tw3aktv",
+        "https://github.com/nicolafalcier99"
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#photos">Skip to the photos</a>
+<a class="skip" href="#video">Skip to the videos</a>
 
-<header class="top">
-  <a href="mailto:nicolafalcier.work@gmail.com">Email</a>
-  <a href="https://www.instagram.com/nicolafalcier/">Instagram</a>
-  <a href="https://www.youtube.com/@tw3aktv">YouTube</a>
-  <a href="https://github.com/nicolafalcier99">GitHub</a>
+<!-- The bar on top, always in reach. Up to 980px the section links make room for the Menu button -->
+<header class="bar">
+  <a class="name" href="#start">Nicola Falcier</a>
+  <nav class="sections" aria-label="Sections">
+    <a href="#video">Video</a>
+    <a href="#how">How I work</a>
+    <a href="#photos">Photos</a>
+    <a href="#apps">Apps</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="tools">
+    <a class="button fill quick" href="mailto:nicolafalcier.work@gmail.com" hidden>Email</a>
+    <button class="open" popovertarget="menu"><span>Menu</span><span>Close</span></button>
+  </div>
 </header>
 
+<!-- The menu, up to 980px. Each small picture is a piece of img/b-menu; the .m- classes in style.css say which piece. data-to is the place it jumps to. -->
+<nav id="menu" popover aria-label="Menu">
+  <div class="rows">
+    <div class="start">
+      <a class="title" href="#start">Start</a>
+      <a class="m-figs" href="#p-figs" data-to="p-figs" aria-label="Pasta with figs"></a><a class="m-arcade" href="#p-arcade" data-to="p-arcade" aria-label="Shopping arcade, Tokyo"></a><a class="m-boat" href="#p-boat" data-to="p-boat" aria-label="Lantern boat on the river, Tokyo"></a>
+    </div>
+    <div class="video">
+      <a class="title" href="#video">Video</a>
+      <a class="m-starlink" href="#v-starlink" data-to="v-starlink" aria-label="Testing Starlink Gen 3"></a><a class="m-gift" href="#v-gift" data-to="v-gift" aria-label="A 3D-printed gift for a car lover"></a><a class="m-japan" href="#v-japan" data-to="v-japan" aria-label="My first trip to Japan"></a>
+    </div>
+    <div class="how">
+      <a class="title" href="#how">How I work</a>
+      <a class="m-how" href="#cut" data-to="cut" aria-label="How I work"></a>
+    </div>
+    <div class="photos">
+      <a class="title" href="#photos">Photos</a>
+      <a class="m-beef" href="#beef" data-to="beef" aria-label="Dry-aged beef"></a><a class="m-salad" href="#salad" data-to="salad" aria-label="Salad with passion fruit"></a><a class="m-room" href="#room" data-to="room" aria-label="Dining room"></a><a class="m-table" href="#table" data-to="table" aria-label="Evening drinks, Japan"></a><a class="m-gt3" href="#gt3" data-to="gt3" aria-label="Porsche 911 GT3 RS at a car meet"></a><a class="m-temple" href="#temple" data-to="temple" aria-label="Temple hall, Japan"></a><a class="m-blossom" href="#blossom" data-to="blossom" aria-label="Bamboo spouts and cherry blossom, Japan"></a><a class="m-pagoda spare" href="#pagoda" data-to="pagoda" aria-label="Five-storey pagoda with a gold spire"></a>
+    </div>
+    <div class="apps">
+      <a class="title" href="#apps">Apps</a>
+      <a class="m-macbreeze" href="#macbreeze" data-to="macbreeze" aria-label="MacBreeze"></a>
+    </div>
+    <div class="about">
+      <a class="title" href="#about">About</a>
+    </div>
+    <div class="contact">
+      <a class="title" href="#contact">Contact</a>
+      <a class="address" href="mailto:nicolafalcier.work@gmail.com">nicolafalcier.work<wbr>@gmail.com</a>
+    </div>
+  </div>
+</nav>
+
 <main>
-<section id="start" data-clip="Start">
-  <img class="pagoda" src="img/pagoda.webp" width="980" height="1223" alt="Red five-storey pagoda with a gold spire against a blue sky, photographed by Nicola" fetchpriority="high">
+<section id="start">
+  <div class="strip" role="group" aria-label="Photos">
+    <div id="p-figs"><picture>
+      <source media="(max-width:700px)" type="image/avif" srcset="img/figs-800.avif">
+      <source type="image/avif" srcset="img/figs-1400.avif">
+      <img src="img/figs-1400.webp" width="1400" height="1050" alt="Pasta topped with figs in a white bowl at La Locanda il Cacciatore" fetchpriority="high">
+    </picture><p class="cap" aria-hidden="true">La Locanda il Cacciatore</p></div>
+    <div id="p-arcade"><picture>
+      <source media="(max-width:700px)" type="image/avif" srcset="img/arcade-640.avif">
+      <source type="image/avif" srcset="img/arcade-980.avif">
+      <img src="img/arcade-980.webp" width="980" height="1223" alt="Shopping arcade, Tokyo" loading="lazy">
+    </picture><p class="cap" aria-hidden="true">Shopping arcade, Tokyo</p></div>
+    <div id="p-boat"><picture>
+      <source media="(max-width:700px)" type="image/avif" srcset="img/boat-640.avif">
+      <source type="image/avif" srcset="img/boat-800.avif 800w, img/boat-980.avif 980w" sizes="(min-width:1471px) 490px, 34vw">
+      <img src="img/boat-980.webp" width="980" height="1223" alt="Lantern boat on the river, Tokyo" loading="lazy">
+    </picture><p class="cap" aria-hidden="true">Lantern boat on the river, Tokyo</p></div>
+    <div id="p-pagoda" class="four"><picture>
+      <source media="(max-width:700px)" type="image/avif" srcset="img/pagoda-640.avif">
+      <source type="image/avif" srcset="img/pagoda-800.avif 800w, img/pagoda-980.avif 980w" sizes="(min-width:1471px) 490px, 34vw">
+      <img src="img/pagoda-980.webp" width="980" height="1223" alt="Red five-storey pagoda with a gold spire against a blue sky, photographed by Nicola" loading="lazy">
+    </picture><p class="cap" aria-hidden="true">Five-storey pagoda with a gold spire</p></div>
+  </div>
   <div class="intro">
-    <h1>Nicola Falcier</h1>
-    <p>I film, photograph and design, and I build my own apps. What I do best is make hard things simple, and fast.</p>
+    <p class="now">Now in Tokyo</p>
+    <h1 class="message">I make videos and photos for shops, restaurants and other local businesses.</h1>
+    <p class="support">I work alone, so you talk to the person who does the work.</p>
+    <div class="reach">
+      <a class="button fill" href="mailto:nicolafalcier.work@gmail.com">Email me about a project</a>
+    </div>
   </div>
 </section>
 
-<section id="photos" data-clip="Photos">
-  <h2>Photos</h2>
-  <p class="lead">Streets, food and travel. Open any photo to see it large.</p>
-  <div id="wall"></div>
-</section>
-
-<section id="video" data-clip="Video">
-  <h2>Video</h2>
+<section id="video">
+  <div class="intro">
+    <h2>Video</h2>
+    <p class="message">I made these three by myself.</p>
+  </div>
   <div class="films">
-    <a href="https://www.youtube.com/watch?v=LN48oKMmQcE"><img src="img/yt-starlink.webp" width="1280" height="720" alt="" loading="lazy"><b>Testing Starlink Gen 3</b><span>35,000 views</span></a>
-    <a href="https://www.youtube.com/watch?v=aOmI2HIUgo0"><img src="img/yt-gift.webp" width="1280" height="720" alt="" loading="lazy"><b>A 3D-printed gift for a car lover</b><span>First of 6 episodes</span></a>
-    <a href="https://www.youtube.com/watch?v=jL59cxx7BzE"><img src="img/yt-japan.webp" width="1280" height="720" alt="" loading="lazy"><b>My first trip to Japan</b><span>20 minutes on YouTube</span></a>
+    <a class="film first" id="v-starlink" href="https://www.youtube.com/watch?v=LN48oKMmQcE">
+      <span class="shot"><picture>
+        <source media="(max-width:700px)" type="image/avif" srcset="img/yt-starlink-800.avif">
+        <source type="image/avif" srcset="img/yt-starlink-800.avif 800w, img/yt-starlink-1100.avif 1100w, img/yt-starlink-1280.avif 1280w" sizes="(min-width:1960px) 1362px, (min-width:981px) 72vw, 100vw">
+        <img src="img/yt-starlink-1100.webp" width="1280" height="720" alt="" loading="lazy">
+      </picture><svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M25 20l21 12-21 12z"/></svg></span>
+      <span class="text"><b>Testing Starlink Gen 3</b>Watch on YouTube, 35,000 views</span>
+    </a>
+    <a class="film" id="v-gift" href="https://www.youtube.com/watch?v=aOmI2HIUgo0">
+      <span class="shot"><picture>
+        <source media="(max-width:700px)" type="image/avif" srcset="img/yt-gift-800.avif">
+        <source type="image/avif" srcset="img/yt-gift-800.avif 800w, img/yt-gift-1100.avif 1100w, img/yt-gift-1280.avif 1280w" sizes="(min-width:1960px) 619px, (min-width:981px) 32vw, 50vw">
+        <img src="img/yt-gift-1100.webp" width="1280" height="720" alt="" loading="lazy">
+      </picture><svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M25 20l21 12-21 12z"/></svg></span>
+      <span class="text"><b>A 3D-printed gift for a car lover</b>Watch on YouTube, first of 6 episodes</span>
+    </a>
+    <a class="film" id="v-japan" href="https://www.youtube.com/watch?v=jL59cxx7BzE">
+      <span class="shot"><picture>
+        <source media="(max-width:700px)" type="image/avif" srcset="img/yt-japan-800.avif">
+        <source type="image/avif" srcset="img/yt-japan-800.avif 800w, img/yt-japan-1100.avif 1100w, img/yt-japan-1280.avif 1280w" sizes="(min-width:1960px) 619px, (min-width:981px) 32vw, 50vw">
+        <img src="img/yt-japan-1100.webp" width="1280" height="720" alt="" loading="lazy">
+      </picture><svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M25 20l21 12-21 12z"/></svg></span>
+      <span class="text"><b>My first trip to Japan</b>Watch on YouTube, 20 minutes</span>
+    </a>
   </div>
-
-  <div class="stream">
-    <h3>One live stream, up to 30 videos</h3>
-    <p>For Fufflix, a YouTube channel with 38K subscribers, I cut every stream of about two hours into videos and vertical reels, with captions and cover images.</p>
-    <div class="cuts" role="img" aria-label="One stream of two hours becomes 4 to 6 videos and up to 24 reels">
-      <div><i style="--n:1"></i><span>1 live stream, about two hours</span></div>
-      <div id="six"><span>4 to 6 videos</span></div>
-      <div id="reels"><span>Up to 24 reels</span></div>
-    </div>
-  </div>
-
-  <dl class="clients">
-    <div><dt>Tonin Gomme</dt><dd>Promotional reels, a product tutorial and newsletter videos for a tire retailer</dd></div>
-    <div><dt>Valcarne, Ottica Demenego, La Locanda il Cacciatore, Bistrot Costa</dt><dd>Promotional videos, from the first brief to final delivery</dd></div>
-    <div><dt>Five local businesses in Tokyo</dt><dd>About 190 edited photos and 5 short videos in 2026</dd></div>
-  </dl>
-</section>
-
-<section id="apps" data-clip="Apps">
-  <div class="band blue">
-  <h2>Apps</h2>
-  <article class="mb">
-    <div>
-      <h3>MacBreeze</h3>
-      <p>Fan control for MacBook. Fast fans for a video export, quiet ones on a call, and it switches by itself. I designed the app and its website, and built both with AI coding tools.</p>
-      <a class="go" href="https://macbreeze.app">See macbreeze.app</a>
-    </div>
-    <img src="img/macbreeze.webp" width="1500" height="1116" loading="lazy" alt="MacBreeze showing temperatures, fan speeds and an editable fan curve">
-  </article>
-  </div>
-
-  <div class="band dark">
-  <article class="sc">
-    <div>
-      <h3>SmoothCurve</h3>
-      <p>A free panel for the motion graphics app EffectCraft. Shape a curve, press Apply, and it lands on your keyframes.</p>
-      <p><strong>Try it here.</strong> Drag the two handles. Then press a clip in the timeline below, and the page moves with your curve.</p>
-      <div class="presets" id="presets"></div>
-      <a class="go" href="https://github.com/nicolafalcier99/smoothcurve">Get SmoothCurve on GitHub</a>
-    </div>
-    <div class="graph">
-      <svg id="graph" viewBox="0 0 400 400" aria-label="Easing curve with two handles">
-        <path id="grid"/><path id="arms"/><path id="curve"/>
-        <circle id="h1" r="13" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="1" aria-label="First handle, use the arrow keys"/>
-        <circle id="h2" r="13" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="1" aria-label="Second handle, use the arrow keys"/>
-        <circle class="grab" r="28"/><circle class="grab" r="28"/>
-      </svg>
-      <div class="track"><i id="ball"></i></div>
-      <output id="nums"></output>
-    </div>
-  </article>
-
-  <p class="oss">15 of my contributions are part of <a href="https://github.com/storytold/filmcraft">FilmCraft</a>, a video editor, <a href="https://github.com/storytold/effectcraft">EffectCraft</a>, a motion graphics app, and the library they share. Most of them make the interface behave better.</p>
-  </div>
-</section>
-
-<section id="about" data-clip="About">
-  <div class="about">
-    <h2>About</h2>
-    <p class="big">I'm Italian, and I've worked freelance since 2018, in motion graphics, filming, editing and photography. Now I make apps and websites too.</p>
+  <div class="clients">
+    <h3>For shops, restaurants and other local businesses</h3>
     <dl>
-      <div><dt>I shoot on</dt><dd>Sony A7S III</dd></div>
-      <div><dt>I work in</dt><dd>DaVinci Resolve, After Effects, Premiere Pro, Photoshop, Affinity, Claude Code</dd></div>
-      <div><dt>I speak</dt><dd>Italian, English, and Japanese at N3 level, still studying</dd></div>
-      <div><dt>I studied</dt><dd>Multimedia Sciences and Technologies, University of Udine</dd></div>
+      <div><dt>Tonin Gomme</dt>
+      <dd>Promotional reels, a product tutorial and newsletter videos for a tire retailer</dd></div>
+      <div><dt>Valcarne, Ottica&nbsp;Demenego, La&nbsp;Locanda&nbsp;il&nbsp;Cacciatore, Bistrot&nbsp;Costa</dt>
+      <dd>Promotional videos, from the first brief to final delivery</dd></div>
+      <div><dt>Five local businesses in Tokyo</dt>
+      <dd>About 190 edited photos and 5 short videos in 2026</dd></div>
     </dl>
   </div>
-  <div class="contact">
-    <h2>Work with me</h2>
+</section>
+
+<section id="how">
+  <div class="intro">
+    <h2>How I work</h2>
+    <p class="message">I make hard things simple, and fast.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Brief</b> You write to me and tell me what you need.</li>
+    <li><b>Shoot</b> I film and photograph it myself, on a Sony&nbsp;A7S&nbsp;III.</li>
+    <li><b>Edit</b> I edit it myself, in DaVinci Resolve, Premiere Pro, After Effects, Photoshop and Affinity.</li>
+    <li><b>Delivery</b> You get finished videos, wide or vertical, and edited photos.</li>
+  </ol>
+  <!-- The shapes under the three lines are drawn in style.css: 1 stream, 6 wide videos, 24 tall reels -->
+  <div id="cut">
+    <h3>One live stream, up to 30 videos</h3>
+    <p class="support">Fufflix is a YouTube channel with 38K subscribers. I cut every stream into videos and vertical reels, with captions and cover images.</p>
+    <ul class="facts">
+      <li><b>1</b> live stream, about two hours</li>
+      <li><b>4 to 6</b> videos</li>
+      <li><b>Up to 24</b> vertical reels</li>
+    </ul>
+  </div>
+</section>
+
+<section id="photos">
+  <div class="intro">
+    <h2>Photos</h2>
+    <p class="message">Food, rooms, streets and one Porsche.</p>
+  </div>
+  <div class="group">
+    <h3>La Locanda il Cacciatore</h3>
+    <p class="support">The food and the dining room. I made promotional videos for it too.</p>
+  </div>
+  <div class="locanda">
+    <figure id="beef"><picture>
+      <source media="(max-width:700px)" type="image/avif" srcset="img/beef-800.avif">
+      <source type="image/avif" srcset="img/beef-800.avif 800w, img/beef-1100.avif 1100w, img/beef-1400.avif 1400w" sizes="(min-width:1960px) 1312px, (min-width:981px) 69vw, 100vw">
+      <img src="img/beef-1100.webp" width="1400" height="1050" alt="Dry-aged beef on a wooden board at La Locanda il Cacciatore" loading="lazy">
+    </picture><figcaption>Dry-aged beef</figcaption></figure>
+    <figure id="salad"><picture>
+      <source media="(max-width:700px)" type="image/avif" srcset="img/salad-800.avif">
+      <source type="image/avif" srcset="img/salad-800.avif 800w, img/salad-1100.avif 1100w, img/salad-1400.avif 1400w" sizes="(min-width:1960px) 623px, (min-width:981px) 32vw, 50vw">
+      <img src="img/salad-1100.webp" width="1400" height="1050" alt="Salad with avocado and passion fruit on a grey plate at La Locanda il Cacciatore" loading="lazy">
+    </picture><figcaption>Salad with passion fruit</figcaption></figure>
+    <figure id="room"><picture>
+      <source media="(max-width:700px)" type="image/avif" srcset="img/room-top-1100.avif">
+      <source type="image/avif" srcset="img/room-top-800.avif 800w, img/room-top-1100.avif 1100w, img/room-top-1400.avif 1400w" sizes="(min-width:1960px) 884px, (min-width:981px) 45vw, 71vw">
+      <img src="img/room-top-1100.webp" width="1400" height="740" alt="Dining room at La Locanda il Cacciatore, with a long wooden table and a map on the wall" loading="lazy">
+    </picture><figcaption>Dining room</figcaption></figure>
+  </div>
+  <div class="group"><h3>Streets and travel</h3></div>
+  <div class="own">
+    <figure id="table">
+      <picture>
+        <source media="(max-width:700px)" type="image/avif" srcset="img/table-800.avif">
+        <source type="image/avif" srcset="img/table-480.avif 480w, img/table-800.avif 800w, img/table-980.avif 980w" sizes="(min-width:1960px) 461px, (min-width:981px) 24vw, 50vw">
+        <img src="img/table-800.webp" width="980" height="1223" alt="Evening drinks, Japan" loading="lazy">
+      </picture>
+      <figcaption>Evening drinks, Japan</figcaption>
+    </figure>
+    <figure id="gt3">
+      <picture>
+        <source media="(max-width:700px)" type="image/avif" srcset="img/gt3-480.avif 480w, img/gt3-800.avif 800w" sizes="50vw">
+        <source type="image/avif" srcset="img/gt3-480.avif 480w, img/gt3-800.avif 800w, img/gt3-980.avif 980w" sizes="(min-width:1960px) 461px, (min-width:981px) 24vw, 50vw">
+        <img src="img/gt3-800.webp" width="980" height="1223" alt="Porsche 911 GT3 RS at a car meet" loading="lazy">
+      </picture>
+      <figcaption>Porsche 911 GT3 RS at a car meet</figcaption>
+    </figure>
+    <figure id="temple">
+      <picture>
+        <source media="(max-width:700px)" type="image/avif" srcset="img/temple-640.avif">
+        <source type="image/avif" srcset="img/temple-480.avif 480w, img/temple-800.avif 800w, img/temple-980.avif 980w" sizes="(min-width:1960px) 461px, (min-width:981px) 24vw, 50vw">
+        <img src="img/temple-800.webp" width="980" height="1223" alt="Temple hall, Japan" loading="lazy">
+      </picture>
+      <figcaption>Temple hall, Japan</figcaption>
+    </figure>
+    <figure id="blossom">
+      <picture>
+        <source media="(max-width:700px)" type="image/avif" srcset="img/blossom-640.avif">
+        <source type="image/avif" srcset="img/blossom-480.avif 480w, img/blossom-800.avif 800w, img/blossom-980.avif 980w" sizes="(min-width:1960px) 461px, (min-width:981px) 24vw, 50vw">
+        <img src="img/blossom-800.webp" width="980" height="1223" alt="Bamboo spouts and cherry blossom, Japan" loading="lazy">
+      </picture>
+      <figcaption>Bamboo spouts and cherry blossom, Japan</figcaption>
+    </figure>
+    <figure class="spare" id="pagoda">
+      <picture>
+        <source media="(max-width:700px)" type="image/avif" srcset="img/pagoda-640.avif">
+        <source type="image/avif" srcset="img/pagoda-480.avif 480w, img/pagoda-800.avif 800w, img/pagoda-980.avif 980w" sizes="(min-width:1960px) 461px, (min-width:981px) 24vw, 50vw">
+        <img src="img/pagoda-800.webp" width="980" height="1223" alt="Red five-storey pagoda with a gold spire against a blue sky, photographed by Nicola" loading="lazy">
+      </picture>
+      <figcaption>Five-storey pagoda with a gold spire</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="pair">
+    <div class="say">
+      <h2>Apps</h2>
+      <p class="message">Fan control for MacBook.</p>
+      <p class="support">MacBreeze is fast for a video export, quiet on a call, and it switches by itself. I designed the app and its website, and built both with AI coding tools.</p>
+      <a class="button" href="https://macbreeze.app">See macbreeze.app</a>
+    </div>
+    <div class="window" id="macbreeze"><picture>
+      <source media="(max-width:700px)" type="image/avif" srcset="img/macbreeze-800.avif">
+      <source type="image/avif" srcset="img/macbreeze-800.avif 800w, img/macbreeze-1100.avif 1100w, img/macbreeze-1500.avif 1500w" sizes="(min-width:1960px) 886px, (min-width:981px) 44vw, 100vw">
+      <img src="img/macbreeze-1100.webp" width="1500" height="1116" alt="MacBreeze showing temperatures, fan speeds and an editable fan curve" loading="lazy">
+    </picture></div>
+  </div>
+  <div class="pair river">
+    <div class="say">
+      <h3>SmoothCurve</h3>
+      <p class="message">Draw a curve, and your animation follows it.</p>
+      <p class="support">A free tool for EffectCraft, a motion graphics app.</p>
+      <p data-js-only>Drag the two handles. The dot moves with your curve.</p>
+      <a class="button" href="https://github.com/nicolafalcier99/smoothcurve">Get SmoothCurve on GitHub</a>
+      <p class="small">I also contribute to other people’s projects. 15 of my contributions are part of <a href="https://github.com/storytold/filmcraft">FilmCraft</a>, a video editor, <a href="https://github.com/storytold/effectcraft">EffectCraft</a>, a motion graphics app, and the library they share.</p>
+    </div>
+    <svg id="graph" viewBox="40 84 320 332" role="group" aria-label="Easing curve with two handles">
+      <path class="grid" d="M40 300H360M40 250H360M40 200H360M40 150H360M40 100H360M40 300V100M120 300V100M200 300V100M280 300V100M360 300V100M40 402H360"/>
+      <path id="arms" d="M40 300L264 300M360 100L104 100"/>
+      <path id="curve" d="M40 300C264 300 104 100 360 100"/>
+      <circle id="dot" cx="40" cy="402" r="11"/>
+      <g data-js-only>
+        <circle class="handle" cx="264" cy="300" r="13" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.7" aria-label="First handle, use the arrow keys"/>
+        <circle class="handle" cx="104" cy="100" r="13" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.2" aria-label="Second handle, use the arrow keys"/>
+        <circle class="grab" cx="264" cy="300" r="32"/><circle class="grab" cx="104" cy="100" r="32"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section id="about">
+  <div class="intro">
+    <h2>About</h2>
+    <p class="message">I’m Italian, and I’ve worked freelance since 2018.</p>
+    <p class="support">In motion graphics, filming, editing and photography. Now I make apps and websites too. I studied Multimedia Sciences and Technologies at the University of Udine.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="intro write">
+    <h2>Contact</h2>
+    <p class="message">Need a video or photos?</p>
+    <p class="support">Write to me and tell me what you need. I speak Italian and English, and Japanese at N3 level, still studying.</p>
+    <a class="button fill" href="mailto:nicolafalcier.work@gmail.com">Email me about a project</a>
     <a class="mail" href="mailto:nicolafalcier.work@gmail.com">nicolafalcier.work<wbr>@gmail.com</a>
   </div>
 </section>
 </main>
 
-<nav id="line" aria-label="Page timeline"><div id="clips"></div><i id="head"></i></nav>
-
-<dialog id="box" aria-label="Photo"><img id="big" alt=""><p id="cap" aria-live="polite"></p>
-  <button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button><button id="shut" aria-label="Close">×</button></dialog>
-
-<script src="photos.js"></script>
-<script src="script.js"></script>
+<footer>
+  <p>© 2026 Nicola Falcier</p>
+  <a href="https://www.instagram.com/nicolafalcier/">Instagram</a>
+  <a href="https://www.youtube.com/@tw3aktv">YouTube</a>
+  <a href="https://github.com/nicolafalcier99">GitHub</a>
+</footer>
 </body>
 </html>
