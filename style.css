@@ -6,8 +6,7 @@
    --dim    second words: labels, captions, notes
    --line   thin lines only
    --raise  empty picture places in the menu
-   --shape  the shapes of the stream: a drawing, nothing to press
-   --amber  you can press it. Filled means write to Nicola, a frame or an underline means anything else
+   --bright the one bright color: every button, every play sign, the name of each section and the shapes of the stream. Words on it are --ink
    --blue   MacBreeze's own blue, only behind its window
    Everything pressed or pointed at turns light. The focus ring is light too.
 
@@ -16,7 +15,7 @@
    --pad is the page margin of words and pictures, --gap the room between sections, --mid between the parts of one.
    --n is the number of opening photos: a wider screen shows more pictures, not bigger ones. */
 :root{
-  --ink:#14110e;--light:#f3eee6;--dim:#b5aa9c;--line:#3b3833;--raise:#2a2520;--shape:#7d7265;--amber:#f0a848;--blue:#0068cc;
+  --ink:#0c0c0e;--light:#f8f8f6;--dim:#b3b3b8;--line:#38383d;--raise:#222226;--bright:#ffe600;--blue:#0068cc;
   --xl:clamp(34px,24.4px + 2.47vw,60px);--l:34px;--m:26px;--s:21px;
   --pad:20px;--gap:136px;--mid:96px;--bar:52px;--n:3;--tall:39.6vw;
 }
@@ -28,16 +27,15 @@ picture{display:contents}
 source{display:none}
 img{display:block;width:100%;height:auto;object-fit:cover}
 p,dd,li{text-wrap:pretty}
-a{color:var(--light);text-decoration:underline 2px var(--amber);text-underline-offset:.26em}
+a{color:var(--light);text-decoration:underline 2px var(--bright);text-underline-offset:.26em}
 a:hover{text-decoration-color:var(--light)}
 a:active{color:var(--dim)}
 button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--light);outline-offset:3px}
 /* One shape for everything that is a button */
-.button,.skip{display:inline-grid;place-items:center;height:var(--bar);padding:0 24px;background:var(--ink);box-shadow:inset 0 0 0 2px var(--amber);color:var(--light);font-size:18px;font-weight:600;line-height:1;white-space:nowrap;text-decoration:none}
-.fill{background:var(--amber);color:var(--ink)}
-@media(hover:hover){.button:hover{background:var(--light);box-shadow:none;color:var(--ink)}} /* on a phone a pressed button would stay lit */
-.button:active{background:var(--dim);box-shadow:none;color:var(--ink)}
+.button,.skip{display:inline-grid;place-items:center;height:var(--bar);padding:0 24px;background:var(--bright);color:var(--ink);font-size:18px;font-weight:600;line-height:1;white-space:nowrap;text-decoration:none}
+@media(hover:hover){.button:hover{background:var(--light);color:var(--ink)}} /* on a phone a pressed button would stay lit */
+.button:active{background:var(--dim);color:var(--ink)}
 .skip{position:absolute;left:0;top:-100px;z-index:3;}
 .skip:focus{top:0;outline-offset:-3px}
 @media(scripting:none){[data-js-only]{display:none}}
@@ -45,7 +43,7 @@ button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 /* Every section opens with a small label, one big message and at most one supporting sentence */
 section+section{margin-top:var(--gap);scroll-margin-top:40px}
 .intro,.group,.clients,.steps,#cut,.pair{padding-inline:var(--pad)}
-.now,h2,.say h3{font-size:var(--s);font-weight:600;line-height:1.1;color:var(--dim)}
+.now,h2,.say h3{font-size:var(--s);font-weight:600;line-height:1.1;color:var(--bright)}
 h3{font-size:var(--l)}
 h3,.message{font-weight:500;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
 .message{max-width:1060px;margin-top:12px;font-size:var(--xl);line-height:1.05;letter-spacing:-.02em}
@@ -81,14 +79,13 @@ h3,.message{font-weight:500;line-height:1.15;letter-spacing:-.015em;text-wrap:ba
 .first .shot{flex:1}
 .first img{position:absolute;inset:0;height:100%}
 .play{position:absolute;left:16px;bottom:16px;width:64px}
-.play circle{fill:var(--ink);fill-opacity:.7}
-.play path{fill:var(--light)}
+.play circle{fill:var(--bright)}
+.play path{fill:var(--ink)}
 .text{display:block;padding-top:14px}
 .film .text b{margin-bottom:4px;font-size:var(--s)}
 .first .text b{font-size:var(--l)}
-.film:hover b,.film:focus-visible b{text-decoration:underline 2px var(--amber);text-underline-offset:.2em}
-.film:hover circle,.film:focus-visible circle{fill:var(--amber);fill-opacity:1}
-.film:hover path,.film:focus-visible path{fill:var(--ink)}
+.film:hover b,.film:focus-visible b{text-decoration:underline 2px var(--bright);text-underline-offset:.2em}
+.film:hover circle,.film:focus-visible circle{fill:var(--light)}
 .clients dl{margin-top:32px}
 .clients dd{max-width:24em;margin-top:8px;color:var(--dim)}
 
@@ -98,8 +95,8 @@ h3,.message{font-weight:500;line-height:1.15;letter-spacing:-.015em;text-wrap:ba
 /* The shapes, like a film cut on a timeline: one long bar, 6 long pieces, 24 short tall ones of 9:16 */
 .facts{display:grid;gap:32px;margin-top:40px;padding:0;list-style:none;color:var(--dim)}
 .facts b{color:var(--light);font-weight:600}
-.facts li::after{content:"";display:block;margin-top:10px;height:14px;background:var(--shape)}
-.facts li:nth-child(n+2)::after{height:auto;aspect-ratio:24;margin-right:calc(-1*var(--g));background:repeating-linear-gradient(90deg,var(--shape) 0 calc(100%/var(--c) - var(--g)),#0000 0 calc(100%/var(--c)))}
+.facts li::after{content:"";display:block;margin-top:10px;height:14px;background:var(--bright)}
+.facts li:nth-child(n+2)::after{height:auto;aspect-ratio:24;margin-right:calc(-1*var(--g));background:repeating-linear-gradient(90deg,var(--bright) 0 calc(100%/var(--c) - var(--g)),#0000 0 calc(100%/var(--c)))}
 .facts li:nth-child(2){--c:6;--g:12px}
 .facts li:nth-child(3){--c:24;--g:6px}
 .facts li:nth-child(3)::after{aspect-ratio:27/2}
@@ -125,9 +122,9 @@ h3,.message{font-weight:500;line-height:1.15;letter-spacing:-.015em;text-wrap:ba
 #graph{display:block;width:100%;overflow:visible;touch-action:pan-y}
 #graph path{fill:none;stroke:var(--light);stroke-width:4;stroke-linecap:round}
 #graph .grid{stroke:var(--line);stroke-width:1}
-#graph #arms{stroke:var(--amber);stroke-width:2}
+#graph #arms{stroke:var(--bright);stroke-width:2}
 #dot{fill:var(--light)}
-.handle{fill:var(--amber)}
+.handle{fill:var(--bright)}
 .handle:focus{outline:0}
 .handle:focus-visible{stroke:var(--light);stroke-width:5}
 .grab{fill:#0000;cursor:grab}
@@ -147,14 +144,14 @@ html{scroll-padding-top:var(--top)}
 .name{justify-self:start;font-size:21px;font-weight:600}
 .sections{display:flex;font-size:16px}
 .sections a{padding:0 14px;color:var(--dim)}
-.bar .sections [aria-current]{color:var(--light);text-decoration-color:var(--amber)}
+.bar .sections [aria-current]{color:var(--light);text-decoration-color:var(--bright)}
 .tools{grid-column:3;display:flex;align-items:center;justify-content:end;gap:8px}
 .bar .quick{height:40px;padding:0 18px;font-size:16px}
 .open{display:none;margin-right:calc(-1*var(--pad));padding:0 var(--pad) 0 16px;font-weight:600;text-decoration:underline 2px #0000;text-underline-offset:.26em}
 .open span{grid-area:1/1}
 .open span+span,html:has(#menu:popover-open) .open span{visibility:hidden}
 html:has(#menu:popover-open) .open span+span{visibility:visible}
-@media(hover:hover){.name:hover,.open:hover{text-decoration-color:var(--amber)}.sections a:hover{color:var(--light)}} /* the underline between the sections only says where you are */
+@media(hover:hover){.name:hover,.open:hover{text-decoration-color:var(--bright)}.sections a:hover{color:var(--light)}} /* the underline between the sections only says where you are */
 .bar :focus-visible{outline-offset:-3px}
 .bar .quick:focus-visible{outline-offset:3px}
 @media(max-width:980px){.sections{display:none}.open{display:grid;place-items:center end}}
@@ -176,7 +173,7 @@ html:has(#menu:popover-open){overflow:hidden;scrollbar-gutter:stable}
 .rows>div{--h:calc((var(--w) - 48px)/7.717);position:relative;display:flex;gap:2px;padding-top:46px}
 .rows>.start,.rows>.video{--h:calc((var(--w) - 48px)/7.74)}
 .title{position:absolute;left:0;top:0;min-width:44px;padding:8px 0 10px;font-size:18px;font-weight:600;line-height:28px;white-space:nowrap;text-decoration:none}
-.title:hover,.title[aria-current]{text-decoration:underline 2px var(--amber)}
+.title:hover,.title[aria-current]{text-decoration:underline 2px var(--bright)}
 .rows [data-to]{
   width:calc(var(--a)*var(--h)/240);height:var(--h);
   background:var(--raise) image-set(url(img/b-menu.avif) type("image/avif"),url(img/b-menu.webp) type("image/webp"));
@@ -191,10 +188,10 @@ html:has(#menu:popover-open){overflow:hidden;scrollbar-gutter:stable}
 .m-japan{--p:1430;--a:427}
 /* The stream again: 1 bar, 6 wide, 24 tall */
 .rows .m-how{--a:204;--u:calc(100% - 24px);background:
-  linear-gradient(var(--shape) 0 0) 50% 24%/var(--u) 4% no-repeat,
-  repeating-linear-gradient(90deg,var(--shape) 0 calc(100%/6 - 2px),#0000 0 calc(100%/6)) 50% 42%/var(--u) 9% no-repeat,
-  repeating-linear-gradient(90deg,var(--shape) 0 calc(100%/12 - 2px),#0000 0 calc(100%/12)) 50% 63%/var(--u) 12% no-repeat,
-  repeating-linear-gradient(90deg,var(--shape) 0 calc(100%/12 - 2px),#0000 0 calc(100%/12)) 50% 79%/var(--u) 12% no-repeat,
+  linear-gradient(var(--bright) 0 0) 50% 24%/var(--u) 4% no-repeat,
+  repeating-linear-gradient(90deg,var(--bright) 0 calc(100%/6 - 2px),#0000 0 calc(100%/6)) 50% 42%/var(--u) 9% no-repeat,
+  repeating-linear-gradient(90deg,var(--bright) 0 calc(100%/12 - 2px),#0000 0 calc(100%/12)) 50% 63%/var(--u) 12% no-repeat,
+  repeating-linear-gradient(90deg,var(--bright) 0 calc(100%/12 - 2px),#0000 0 calc(100%/12)) 50% 79%/var(--u) 12% no-repeat,
   var(--raise)}
 .m-beef{--p:2061;--a:320}
 .m-salad{--p:2381;--a:320}
